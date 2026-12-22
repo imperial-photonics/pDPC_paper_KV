@@ -12,10 +12,10 @@
 #SBATCH --gres=gpu:1
 #SBATCH --mem-per-cpu=8gb
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=karishma.valand@crick.ac.uk
+#SBATCH --mail-user=
 
 # important - always put here a number > (number of your images)
-#SBATCH --array=1-7
+#SBATCH --array=1-10
 
 ARGS="$1"
 echo $ARGS
