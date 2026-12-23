@@ -74,5 +74,4 @@ Data integration and segmentation matching was performed using the script in [/d
 Within this script, CSV files from individual FOVs were concatenated into a single dataset (‘drymALL’). Similarly, individual biosensor quantification CSV files were concatenated into a single dataset (‘nucpropALL’). Dry mass and biosensor data frames were linked by matching each cells centroid co-ordinates within the same experiment, FOV, and frame using a distance threshold of 10 pixels. If multiple nuclei matched to one whole-cell object, all metrics were averaged to accounted for multinuclear cells. The final merged data frame contained integrated nuclear FRET ratios, CN ratios, dry mass levels, nuclear and whole-cell morphology metrics, and track details for each cell. These dataframes were then used to plot graphs generated for the figures in the manuscript.
 
 ## Further analysis and plotting
-Further analysis and plotting was performed using the scripts in [/furtheranalysis_plotting](furtheranalysis_plotting).
-
+Further analysis and plotting of graphs presented in the the manuscript was performed using the scripts in [/furtheranalysis_plotting](furtheranalysis_plotting).
