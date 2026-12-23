@@ -29,12 +29,12 @@ For whole-cell segmentation, reconstructed pDPC images were segmented using a pr
 
 For segmentation comparison, we used a dataset of 32 FOVs across four channels (ECFP, YPetFP, mRuby2FP, and pDPC), and three NSCLC cell lines (PC9, H1975, and H23). Reconstructed pDPC images were merged with ECFP, YPetFP, and mRuby2FP images with brightness and contrast appropriately adjusted, and used to generate a manually segmented ground truth dataset in [[Labkit]](https://doi.org/10.3389/fcomp.2022.777728) in Fiji. The ECFP and YPetFP image pairs from each FOV were summed to create total nuclear intensity images, referred to as Nuc. mRuby2FP channel images were referred to as Cyto. pDPC channel images were referred to as pDPC. Nuc, Cyto, and pDPC images were batch segmented using a pre-trained Cellpose model, with parameters customised to nuclear segmentation for Nuc images and whole-cell segmentation for Cyto and pDPC images for each cell type.
 
-Segmentation comparison was performed using the scripts in < /segmentation_comparison >.
+Segmentation comparison was performed using the scripts in [/seg_comparison][seg_comparison].
 
 Within this script Nuc, Cyto, and pDPC channel segmented cell objects were matched to their corresponding ground truth objects and relabelled with a unique cell ID. We then calculated several segmentation comparison metrics: segmentation ratio (detected cells divided by ground truth cells), number of missed cells (cells only found in the ground truth), additional cells (cells not found in ground truth), merged cells (multiple ground truth cells merged into one), and split cells (single ground truth cell split into multiple cells), pixel-based cell overlap metrics (the Intersection over Union score and the Dice coefficient), and object-based cell precision, recall, and F1 scores [[Caicedo, J.C., et al]](https://doi.org/10.1002/cyto.a.23863), [[Everingham, M., et al]](https://doi.org/10.1007/s11263-009-0275-4), [[Van Valen, D.A., et al]](https://doi.org/10.1371/journal.pcbi.1005177), [[Dice, L.R.]](https://doi.org/10.2307/1932409).
 
 ## Biosensor quantification
-Biosensors were quantified in MATLAB using the scripts in < /biosensor_calc >. 
+Biosensors were quantified in MATLAB using the scripts in [/biosensor_calc](biosensor_calc). 
 
 For FRET calculations, pixel intensities from background corrected ECFP and YPetFP channels were extracted for each nuclear segmented cell and averaged across the cell, and then the YPetFP signal was divided by the ECFP signal. A pixel threshold was used to remove low intensity background pixels from the calculation. A minimum cell area threshold was applied to remove debris and non-cell segmented objects.
 
@@ -47,7 +47,7 @@ CN ratio = average cytoplasmic mRuby2FP intensity / (average cytoplasmic + avera
 In addition to the biosensor values, several other metrics relating to nuclear morphology and signal intensity were calculated, using the ‘regionprops’ function in MATLAB. These included: nuclear area, perimeter, aspect ratio, eccentricity, major axis length, minor axis length, equivalent diameter, std and mean fluorescent intensity per channel measured, and cell centroid co-ordinates. All metrics were combined into a single data frame and extracted as CSV files to allow flexible use in other analysis software.
 
 ## Dry mass quantification
-For quantification of average cellular dry mass per cell, we used pDPC images and pDPC-derived segmentation in a Python-based script in < /drymass_tracking >. 
+For quantification of average cellular dry mass per cell, we used pDPC images and pDPC-derived segmentation in a Python-based script in [/drymass_tracking](drymass_tracking). 
 
 Segmentation masks were used to define single cells and background subtracted phase values were summed per cell. The volume to mass coefficient alpha (0.19 μm³/pg) derived from literature [[Aknoun, S., et al]](https://doi.org/10.1117/1.JBO.20.12.126009) was required for the conversion of the phase shift to dry mass (pg). First, a dry mass ratio was established using the pixel-size and the volume-to-mass coefficient. 
 
@@ -62,13 +62,17 @@ Finally, the sum of the OPD values across all non-zero pixels within the segment
 Dry mass per cell (pg) = ∑_(i,j where OPD_ij≠0) OPD_ij × dry mass ratio 
 
 ## Single cell tracking
-Single-cell tracking was performing using the [[TrackMate]](https://doi.org/10.1101/2021.09.03.458852) plugin in Fiji on pDPC-derived segmentation using the scripts in < /trackmate_scripts >. 
+Single-cell tracking was performing using the [[TrackMate]](https://doi.org/10.1101/2021.09.03.458852) plugin in Fiji on pDPC-derived segmentation using the scripts in [/trackmate_scripts](trackmate_scripts). 
 
 Segmented cells were detected using the ‘Label Image Detector’ and linked across frames using the ‘Sparse Linear Assignment Problem (LAP) Tracker’ with a maximum linking distance of 20 pixels and a maximum frame gap of 1. For long time-lapse data, tracks were filtered using a defined minimum object area and minimum track duration filter to exclude spurious detections and short-lived artefacts. Cell morphology metrics were extracted using the object morphology toolbox. These included: whole cell area, perimeter, radius, circularity, solidity, ellipse long and short axis, ellipse aspect ratio, shape index, mean, minimum, maximum, and std fluorescence intensity per channel measured, and cell centroid co-ordinates. Resulting track data were exported as both XML and CSV files.
 
 ## Data integration
 As pDPC-derived whole-cell segmentation was used to generate both the dry mass CSV files and TrackMate tracking CSV files per FOV, dry mass results were matched frame-by-frame to the tracked cell centroids by using the shared segmentation labels, within the drymass_tracking script. 
 
-Data integration, segmentation matching, further analysis and plotting were performed using the scripts in < /furtheranalysis >
+Data integration and segmentation matching was performed using the script in [/data_integration](data_integration).
 
-Within these scripts, CSV files from individual FOVs were concatenated into a single dataset (‘drymALL’). Similarly, individual biosensor quantification CSV files were concatenated into a single dataset (‘nucpropALL’). Dry mass and biosensor data frames were linked by matching each cells centroid co-ordinates within the same experiment, FOV, and frame using a distance threshold of 10 pixels. If multiple nuclei matched to one whole-cell object, all metrics were averaged to accounted for multinuclear cells. The final merged data frame contained integrated nuclear FRET ratios, CN ratios, dry mass levels, nuclear and whole-cell morphology metrics, and track details for each cell. These dataframes were then used to plot graphs generated for the figures in the manuscript.
+Within this script, CSV files from individual FOVs were concatenated into a single dataset (‘drymALL’). Similarly, individual biosensor quantification CSV files were concatenated into a single dataset (‘nucpropALL’). Dry mass and biosensor data frames were linked by matching each cells centroid co-ordinates within the same experiment, FOV, and frame using a distance threshold of 10 pixels. If multiple nuclei matched to one whole-cell object, all metrics were averaged to accounted for multinuclear cells. The final merged data frame contained integrated nuclear FRET ratios, CN ratios, dry mass levels, nuclear and whole-cell morphology metrics, and track details for each cell. These dataframes were then used to plot graphs generated for the figures in the manuscript.
+
+## Further analysis and plotting
+Further analysis and plotting was performed using the scripts in [/furtheranalysis_plotting](furtheranalysis_plotting).
+
