@@ -2,7 +2,7 @@ function [selected_tracks] = make_HCA_tracks(im_segmented,nuclei_props,selected_
 % Alix Le Marois 2022
 %This function uses tracking coordinates as produced by TrackMate and FRET
 %cell-averaged data to produce FRET tracks
-%Added in track speed info using pixel size and interval time - KV Sept.2023
+% Karishma Valand Sept 2023, edited to calculate track speed info using pixel size and interval time 
 nb_tracks=size(selected_tracks,2)
 
 for j=1:nb_tracks
