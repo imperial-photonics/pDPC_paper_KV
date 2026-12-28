@@ -2,6 +2,7 @@
 Collection of data analysis scripts used on imaging data generated from combined pDPC and multichannel fluorescence biosensor imaging. 
 
 These scripts are related to the publication:
+
 **Using combined single-cell resolved fluorescence and quantitative phase imaging techniques to uncover heterogeneous responses to cancer therapies.**
 K. Valand, H. Liu, S. Kumar, A. Le Marois, Y. Alexandrov, W. Flanagan, M. De Vries, C. Bakal, C. Dunsby, E. Sahai, P.M.W. French
 < manuscript in preparation, 2026 >
